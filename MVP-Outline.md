@@ -1,4 +1,4 @@
-Splutter, a clone of Slack, is a business communication platform that allows users to message and collaborate with one another through different channels such as chat rooms, direct messages, and private rooms.
+Buzzhive, a clone of Slack, is a business communication platform that allows users to message and collaborate with one another through different channels such as chat rooms, direct messages, and private rooms.
 
 ### 1. Hosting on Heroku (12/07/2020)
 
