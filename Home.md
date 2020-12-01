@@ -1,1 +1,1 @@
-Welcome to the splutter wiki!
+Welcome to the buzzhive wiki!
