@@ -1,1 +1,1 @@
-Welcome to the venmo wiki!
+Welcome to the splutter wiki!
