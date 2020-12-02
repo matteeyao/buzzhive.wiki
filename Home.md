@@ -1,6 +1,6 @@
 Welcome to the buzzhive wiki!
 
-# buzzhive Design Documents
+# Buzzhive Design Documents
 
 [buzzhive Live]()
 
