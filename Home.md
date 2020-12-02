@@ -4,7 +4,7 @@ Welcome to the buzzhive wiki!
 
 [buzzhive Live]()
 
-+ [MVP list](mvp-list)
++ [MVP Outline](mvp-outline)
 + [Schema](schema)
 + [Sample State](sample-state)
 + [Frontend routes and components](frontend-routes)
