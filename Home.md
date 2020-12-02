@@ -2,7 +2,7 @@ Welcome to the buzzhive wiki!
 
 # Buzzhive Design Documents
 
-[buzzhive Live]()
+[Buzzhive Live]()
 
 + [MVP Outline](mvp-outline)
 + [Schema](schema)
