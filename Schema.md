@@ -36,17 +36,21 @@
 | id          	| integer   	| not null, primary key          	|
 | body        	| string    	| not null                       	|
 | author_id   	| integer   	| not null, indexed, foreign key 	|
+| channel_id   	| integer   	| not null, indexed, foreign key 	|
+| reply_id   	| integer   	| foreign key                   	|
 | created_at  	| datetime  	| not null                       	|
 | updated_at  	| datetime  	| not null                       	|
 
 + `author_id` references `users`
++ `channel_id` references `channel`
++ `reply_id` references `message`
 + index on `author_id`
 
 ## `reactions`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `reaction`        | string    | not null                       |
+| `reaction_type`   | string    | not null                       |
 | `user_id`         | integer   | not null, indexed, foreign key |
 | `message_id`      | integer   | not null, indexed, foreign key |             
 | `created_at`      | datetime  | not null                       |
