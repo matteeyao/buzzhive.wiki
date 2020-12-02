@@ -7,6 +7,7 @@
 | `username`        | string    | not null, indexed         |
 | `fname`           | string    | not null,                 |
 | `lname`           | string    | not null,                 |
+| `fullname`        | string    | not null,                 |
 | `email`           | string    | not null, indexed, unique |         
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
