@@ -24,7 +24,18 @@
 | `title`              | string    | not null                       |
 | `author_id`          | integer   | not null, indexed, foreign key |
 | `description`        | string    | not null                       |
-| `direct_message`     | boolean   | not null                       |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+
++ `author_id` references `users`
++ index on `author_id`
+
+## `direct_messages`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `title`              | string    | not null                       |
+| `author_id`          | integer   | not null, indexed, foreign key |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
@@ -32,18 +43,19 @@
 + index on `author_id`
 
 ## `messages`
-| column name 	| data type 	| details                        	|
-|-------------	|-----------	|--------------------------------	|
-| id          	| integer   	| not null, primary key          	|
-| body        	| string    	| not null                       	|
-| author_id   	| integer   	| not null, indexed, foreign key 	|
-| channel_id   	| integer   	| not null, indexed, foreign key 	|
-| reply_id   	| integer   	| foreign key                   	|
-| created_at  	| datetime  	| not null                       	|
-| updated_at  	| datetime  	| not null                       	|
+| column name       	| data type 	| details                        	|
+|-------------------	|-----------	|--------------------------------	|
+| id                	| integer   	| not null, primary key          	|
+| body              	| string    	| not null                       	|
+| author_id         	| integer   	| not null, indexed, foreign key 	|
+| channel_id        	| integer   	| not null, indexed, foreign key 	|
+| direct_message_id 	| integer   	| not null, indexed, foreign key 	|
+| created_at        	| datetime  	| not null                       	|
+| updated_at        	| datetime  	| not null                       	|
 
 + `author_id` references `users`
 + `channel_id` references `channel`
++ `direct_message_id` references `direct_message`
 + `reply_id` references `message`
 + index on `author_id`
 
