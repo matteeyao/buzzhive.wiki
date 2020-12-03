@@ -7,5 +7,5 @@ Welcome to the buzzhive wiki!
 + [MVP Outline](mvp-outline)
 + [Schema](schema)
 + [Sample State](sample-state)
-+ [~~Frontend routes and components~~](frontend-routes)
++ [Frontend routes and components](frontend-routes)
 + [~~Backend routes~~](backend-routes)
