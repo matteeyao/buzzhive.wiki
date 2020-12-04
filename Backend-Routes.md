@@ -30,7 +30,6 @@
 
 ### `messages`
 + `GET /api/messages` - returns relevant messages (filtered by `data`/`params`)
-+ `GET /api/messages/:id` - returns a specific message
 + `POST /api/messages` - creates a message
 + `PATCH /api/messages/:id` - edits message
 + `DELETE /api/messages/:id` - removes a message
