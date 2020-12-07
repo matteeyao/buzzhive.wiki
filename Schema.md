@@ -55,7 +55,7 @@
 + `author_id` references `users`
 + index on `author_id`
 
-## `direct_message_channel_members`
+## `direct_message_channel_members` (Joins Table)
 | column name               	| data type 	| details                        	|
 |---------------------------	|-----------	|--------------------------------	|
 | id                        	| integer   	| not null, primary key          	|
