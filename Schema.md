@@ -7,7 +7,6 @@
 | `username`        | string    | not null, indexed         |
 | `fname`           | string    | not null,                 |
 | `lname`           | string    | not null,                 |
-| `fullname`        | string    | not null,                 |
 | `email`           | string    | not null, indexed, unique |         
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
@@ -31,7 +30,21 @@
 + `author_id` references `users`
 + index on `author_id`
 
-## `direct_messages`
+## `channel_members` (Joins Table)
+| column name 	| data type 	| details                        	|
+|-------------	|-----------	|--------------------------------	|
+| id          	| integer   	| not null, primary key          	|
+| channel_id  	| integer   	| not null, indexed, foreign key 	|
+| user_id     	| integer   	| not null, indexed, foreign key 	|
+| created_at  	| datetime  	| not null                       	|
+| updated_at  	| datetime  	| not null                       	|
+
++ `channel_id` references `channels`
++ index on `channel_id`
++ `user_id` references `users`
++ index on `user_id`
+
+## `direct_message_channels`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
@@ -42,22 +55,38 @@
 + `author_id` references `users`
 + index on `author_id`
 
+## `direct_message_channel_members`
+| column name               	| data type 	| details                        	|
+|---------------------------	|-----------	|--------------------------------	|
+| id                        	| integer   	| not null, primary key          	|
+| direct_message_channel_id 	| integer   	| not null, indexed, foreign key 	|
+| user_id                   	| integer   	| not null, indexed, foreign key 	|
+| created_at                	| datetime  	| not null                       	|
+| updated_at                	| datetime  	| not null                       	|
+
++ `direct_message_channel_id` references `direct_message_channels`
++ index on `direct_message_channel_id`
++ `user_id` references `users`
++ index on `user_id`
+
 ## `messages`
 | column name       	| data type 	| details                        	|
 |-------------------	|-----------	|--------------------------------	|
 | id                	| integer   	| not null, primary key          	|
 | body              	| string    	| not null                       	|
 | author_id         	| integer   	| not null, indexed, foreign key 	|
-| channel_id        	| integer   	| not null, indexed, foreign key 	|
-| direct_message_id 	| integer   	| not null, indexed, foreign key 	|
+| parent_message_id 	| integer   	| indexed, foreign key           	|
+| messageable_id    	| integer   	| not null                       	|
+| messageable_type  	| string    	| not null                       	|
 | created_at        	| datetime  	| not null                       	|
 | updated_at        	| datetime  	| not null                       	|
 
 + `author_id` references `users`
-+ `channel_id` references `channel`
-+ `direct_message_id` references `direct_message`
-+ `reply_id` references `message`
 + index on `author_id`
++ `parent_message_id` references `messages`
++ index on `parent_message_id`
++ index on [`user_id`,`messageable_type`, `messageable_id`]
++ index on [`messageable_type`, `messageable_id`]
 
 ## `reactions`
 | column name       | data type | details                        |
@@ -69,6 +98,6 @@
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
-+ `user_id` references `users`  
++ `user_id` references `users`
 + `message_id` references `message`
 + index on `[:message_id, :user_id], unique: true`
