@@ -29,7 +29,7 @@
             username: "Matty",
             fname: "Matt",
             lname: "Yao"
-            email: "myaoski@gmail.com"
+            email: "matty@buzzhive.com"
         },
     },
     channels: {
