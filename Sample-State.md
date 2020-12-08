@@ -1,92 +1,152 @@
 ```js
 {
   entities: {
+    users: {
+        1: {
+            id: 1
+            username: "Anonymous Fox",
+            fname: "Guest",
+            lname: "User",
+            email: "demo@buzzhive.io"
+        },
+        ...
+        12: {
+            id: 12,
+            username: "MishMosh",
+            fname: "Michelle",
+            lname: "Kim",
+            email: "mishmosh@aa.io"
+        },
+        13: {
+            id: 13,
+            username: "WakaFlaka",
+            fname: "Sam",
+            lname: "Walker",
+            email: "wakaflaka@aa.io"
+        },
+        14: {
+            id: 14,
+            username: "Matty",
+            fname: "Matt",
+            lname: "Yao"
+            email: "myaoski@gmail.com"
+        },
+    },
     channels: {
         1: {
             id: 1,
-            title: "main",
-            description: "This channel is for team-wide communication and announcements. All team members are in this channel.",
-            authorId: 11,
-        },
-        2: {
-            id: 2,
             title: "general",
+            description: "Got something on your mind that you'd like to share with the world or simply want to chat with others from around the world?Post here in the general channel where others can like and reply to your messages.",
+            private: false,
+            ref_link: "https://slack.com/",
+            authorId: 14,
+        },
+        1: {
+            id: 1,
+            title: "main announcements",
             description: "This channel is for team-wide communication and announcements. All team members are in this channel.",
-            authorId: 11,
+            private: false,
+            ref_link: "https://twitter.com/home",
+            authorId: 14,
         },
         3: {
             id: 3,
-            body: "rubber-ducky announcements",
-            dedsciption: "This channel is for announcements regarding students and staff of the September 2020 cohort.",
-            authorId: 25,
+            title: "rubber-ducky chat",
+            dedsciption: "Allocated for technical discussions, topics, or questions for everything related to picking up the skill of programming.",
+            private: true,
+            ref_link: "https://www.reddit.com/r/learnprogramming/",
+            authorId: 14,
         },
         4: {
             id: 4,
-            body: "help-requests",
+            title: "help-requests",
             dedsciption: "For technical issues! Ask for help or aid in answering a question!",
-            authorId: 11,
+            private: false,
+            ref_link: "https://www.google.com/",
+            authorId: 14,
+        },
+        5: {
+            id: 5,
+            title: "dunder-mifflin",
+            dedsciption: "\"Everybody likes the guy who offers them a stuck of gum.\"-Michael Scott (April 21, 2011)",
+            private: false,
+            ref_link: "https://www.reddit.com/r/DunderMifflin/",
+            authorId: 14,
+        }
+        6: {
+            id: 6,
+            title: "focus-music-reccomendations",
+            dedsciption: "A place to discuss song and music reccomendations for that midnight study/word grind.",
+            private: true,
+            ref_link: "https://www.spotify.com/us/",
+            authorId: 14,
+        }
+        7: {
+            id: 7,
+            title: "buzzhive-feedback",
+            dedsciption: "Please leave any thoughts, concerns, or feedback for improving the buzzhive platform and experience.",
+            private: true,
+            authorId: 14,
         }
     },
-
-    directMessages: {
+    channelMembers: {
         1: {
             id: 1,
-            authorId: 7,
+            channel_id: 1,
+            user_id: 1
+        },
+        ...
+        98: {
+            id: 98,
+            channel_id: 7,
+            user_id: 14
+        }
+    },
+    directMessageChannels: {
+        1: {
+            id: 1,
+            authorId: 14
         },
         2: {
             id: 2,
-            authorId: 8,
+            authorId: 13
         },
         3: {
             id: 3,
-            authorId: 25,
+            authorId: 12,
         }
     },
-
-    users: {
-        7: {
-            id: 7,
-            username: "MishMosh",
-            fullname: "Michelle Kim"
+    directMessageChannelMembers: {
+        1: {
+            id: 1,
+            authorId: 14
         },
-        8: {
-            id: 7,
-            username: "WakaFlaka",
-            fullname: "Sam Walker"
+        2: {
+            id: 2,
+            authorId: 13
         },
-        11: {
-            id: 11,
-            username: "YellowOrangutan",
-            fullname: "Guest User"
-        },
-        25: {
-            id: 25,
-            username: "Matt",
-            fullname: "Matt Yao"
+        3: {
+            id: 3,
+            authorId: 12,
         }
     },
-
     messages: {
         1: {
             id: 1,
             body: "Hello there",
-            author_id: 25,
-            channel_id: 2
+            parent_messae_id: null,
+            messageable_id: 1,
+            messageable_type: directMessageChannels;
         },
-        2: {
-            id: 1,
-            body: "Ezekiel 25:17",
-            author_id: 7,
-            channel_id: 2
-        },
+        ...
         3: {
             id: 3,
             body: "How do we normalize state?",
-            author_id: 25,
-            direct_message: 1
+            author_id: 14,
+            messageable_id: 3,
+            direct_message: "channel";
         }
     },
-
     reactions: {
         1: {
             id: 1,
@@ -102,17 +162,14 @@
         } 
     }
   },
-
   ui: {
     loading: true/false,
     modal: true/false
   },
-
   errors: {
     login: ["Incorrect username/password combination"],
-    chirpForm: ["Message body cannot be blank"],
+    messageForm: ["Message body cannot be blank"],
   },
-
   session: { currentUserId: 25 }
 }
 ```
