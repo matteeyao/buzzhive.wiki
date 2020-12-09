@@ -9,7 +9,76 @@
             lname: "User",
             email: "demo@buzzhive.io"
         },
-        ...
+        2: {
+            id: 2
+            username: "Anonymous Bison",
+            fname: "Guest",
+            lname: "User",
+            email: "demo@buzzhive.io"
+        },
+        3: {
+            id: 3
+            username: "Anonymous Hedgehog",
+            fname: "Guest",
+            lname: "User",
+            email: "demo@buzzhive.io"
+        },
+        4: {
+            id: 4
+            username: "Anonymous Orangutan",
+            fname: "Guest",
+            lname: "User",
+            email: "demo@buzzhive.io"
+        },
+        5: {
+            id: 5
+            username: "Anonymous Lynx",
+            fname: "Guest",
+            lname: "User",
+            email: "demo@buzzhive.io"
+        },
+        6: {
+            id: 6
+            username: "Anonymous Hare",
+            fname: "Guest",
+            lname: "User",
+            email: "demo@buzzhive.io"
+        },
+        7: {
+            id: 7
+            username: "Anonymous Turtle",
+            fname: "Guest",
+            lname: "User",
+            email: "demo@buzzhive.io"
+        },
+        8: {
+            id: 8
+            username: "Anonymous Parrot",
+            fname: "Guest",
+            lname: "User",
+            email: "demo@buzzhive.io"
+        },
+        9: {
+            id: 9
+            username: "Anonymous Dingo",
+            fname: "Guest",
+            lname: "User",
+            email: "demo@buzzhive.io"
+        },
+        10: {
+            id: 10
+            username: "Anonymous Moose",
+            fname: "Guest",
+            lname: "User",
+            email: "demo@buzzhive.io"
+        },
+        11: {
+            id: 11
+            username: "Anonymous Pony",
+            fname: "Guest",
+            lname: "User",
+            email: "demo@buzzhive.io"
+        },
         12: {
             id: 12,
             username: "MishMosh",
@@ -32,7 +101,7 @@
             email: "matty@buzzhive.com"
         },
     },
-    channels: {
+    hives: {
         1: {
             id: 1,
             title: "general",
@@ -89,20 +158,20 @@
             authorId: 14,
         }
     },
-    channelMembers: {
+    hiveMembers: {
         1: {
             id: 1,
-            channel_id: 1,
+            hive_id: 1,
             user_id: 1
         },
         ...
         98: {
             id: 98,
-            channel_id: 7,
+            hive_id: 7,
             user_id: 14
         }
     },
-    directMessageChannels: {
+    directMessagehives: {
         1: {
             id: 1,
             authorId: 14
@@ -116,7 +185,7 @@
             authorId: 12,
         }
     },
-    directMessageChannelMembers: {
+    directMessagehiveMembers: {
         1: {
             id: 1,
             authorId: 14
@@ -136,7 +205,7 @@
             body: "Hello there",
             parent_messae_id: null,
             messageable_id: 1,
-            messageable_type: directMessageChannels;
+            messageable_type: directMessageHives;
         },
         ...
         3: {
