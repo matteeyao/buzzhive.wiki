@@ -1,7 +1,5 @@
 # MongoDB Database Schema
-
 ## `users`
-
 ```js
 const UserSchema = new Schema({
   username: { type: String, required: true },
@@ -14,9 +12,7 @@ const UserSchema = new Schema({
   timestamps: true
 })
 ```
-
 ## `game-categories`
-
 ```js
 const GameCategorySchema = new Schema({
   title: { type: String, required: true },
@@ -27,9 +23,7 @@ const GameCategorySchema = new Schema({
   timestamps: true
 })
 ```
-
 ## `apex-player-stats`
-
 ```js
 const ApexPlayerStatSchema = new Schema({
   player: { type: Schema.Types.ObjectId, ref: 'users' },
@@ -45,9 +39,7 @@ const ApexPlayerStatSchema = new Schema({
   timestamps: true
 })
 ```
-
 ## `amongUs-player-stats`
-
 ```js
 const AmongUsPlayerStatSchema = new Schema({
   player: { type: Schema.Types.ObjectId, ref: 'users' },
@@ -60,12 +52,23 @@ const AmongUsPlayerStatSchema = new Schema({
   timestamps: true
 })
 ```
-
-## `group-formations`
-
+## `groups`
 ```js
-const GroupFormationSchema = new Schema({
+const GroupSchema = new Schema({
   gameCategory: { type: String, required: true },
+  title: { type: String, required: true },
+  : { type: String, required: true },
+  password: { type: String, required: true },
+  platform: { type: String, required: true },
+  communityRating: { type: Float, required: false },
+  generalBio: { type: Text, required: true },
+}, {
+  timestamps: true
+})
+```
+## `posts`
+```js
+const PostSchema = new Schema({
   title: { type: String, required: true },
   : { type: String, required: true },
   password: { type: String, required: true },
