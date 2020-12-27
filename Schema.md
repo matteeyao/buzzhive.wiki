@@ -61,10 +61,10 @@ const AmongUsPlayerStatSchema = new Schema({
 })
 ```
 
-## `groups`
+## `group-formations`
 
 ```js
-const GroupSchema = new Schema({
+const GroupFormationSchema = new Schema({
   gameCategory: { type: String, required: true },
   title: { type: String, required: true },
   : { type: String, required: true },
