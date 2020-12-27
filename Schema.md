@@ -76,18 +76,3 @@ const GroupSchema = new Schema({
   timestamps: true
 })
 ```
-
-## `posts`
-
-```js
-const PostSchema = new Schema({
-  title: { type: String, required: true },
-  : { type: String, required: true },
-  password: { type: String, required: true },
-  platform: { type: String, required: true },
-  communityRating: { type: Float, required: false },
-  generalBio: { type: Text, required: true },
-}, {
-  timestamps: true
-})
-```
